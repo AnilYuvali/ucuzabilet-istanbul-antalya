@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import RouteLede from "./RouteLede";
 import {
   Tabs,
   TabsMobile,
@@ -378,22 +379,45 @@ export default function Search({ mobile, visit }) {
   const Form = products[tab];
   return (
     <>
-      <div className="container pageHeader">
-        <h1>İstanbul - Antalya Uçak Bileti</h1>
-      </div>
-      <Panel>
-        <Navigation
-          tabProps={(key) => ({
-            ...action(() => {
-              select(key);
-              close();
-            }),
-            "data-active": String(key === tab),
-          })}
-        >
-          <Form s={s} DateButton={DateButton} />
-        </Navigation>
-      </Panel>
+      <RouteLede
+        heading={<h1>İstanbul - Antalya Uçak Bileti</h1>}
+        intro={
+          <>
+            <p>
+              İstanbul’dan Antalya’ya en ucuz uçak bileti, Sabiha Gökçen
+              Havalimanı’ndan kalkan Pegasus uçuşlarında 1.249 TL’den başlıyor.
+              En hızlı İstanbul - Antalya uçuşu ise AJet ile 1 saat 10 dakika
+              sürüyor.
+            </p>
+            <p>
+              İstanbul ile Antalya arasındaki 481 km’lik mesafede günde ortalama
+              32 uçuş gerçekleşiyor. Ortalama uçuş süresi 1 saat 20 dakika, en
+              çok tercih edilen hava yolu ise Türk Hava Yolları.
+            </p>
+            <p>
+              İstanbul - Antalya uçak bileti fiyatları son 6 ayda ortalama 1.850
+              TL olurken en ucuz uçuşlar salı günleri gerçekleşti. Bugünkü
+              ortalama bilet fiyatı 1.665 TL ile son 6 ayın ortalamasından %10
+              daha düşük. Önümüzdeki 2 ay içinde uçmak için en ucuz tarih ise
+              1.249 TL ile 12 Ocak 2027 Salı.
+            </p>
+          </>
+        }
+      >
+        <Panel>
+          <Navigation
+            tabProps={(key) => ({
+              ...action(() => {
+                select(key);
+                close();
+              }),
+              "data-active": String(key === tab),
+            })}
+          >
+            <Form s={s} DateButton={DateButton} />
+          </Navigation>
+        </Panel>
+      </RouteLede>
       {createPortal(
         <>
           {popup === "date" && (
