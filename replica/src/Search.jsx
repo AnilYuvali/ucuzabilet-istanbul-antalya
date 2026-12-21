@@ -380,7 +380,7 @@ export default function Search({ mobile, visit }) {
   return (
     <>
       <RouteLede
-        heading={<h1>İstanbul - Antalya Uçak Bileti</h1>}
+        heading={<h1>İstanbul - Antalya Ucuz Uçak Bileti</h1>}
         intro={
           <>
             <p>

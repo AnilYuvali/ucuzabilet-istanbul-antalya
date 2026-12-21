@@ -135,6 +135,8 @@
 }
 .route-lede .pageHeader h1 {
   margin: 0;
+  /* On phones the heading takes two lines; keep them even. */
+  text-wrap: balance;
 }
 .route-intro {
   --more-w: 90px;
