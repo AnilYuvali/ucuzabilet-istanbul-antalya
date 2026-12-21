@@ -1,0 +1,78 @@
+@tailwind utilities;
+#root {
+  display: contents;
+}
+[role="button"]:focus-visible,
+.searchCategoryTab li:focus-visible {
+  outline: 2px solid #008cff;
+  outline-offset: 2px;
+}
+.suggestions {
+  @apply tw-absolute tw-z-[2000] tw-overflow-y-auto tw-max-h-[330px] tw-bg-white;
+}
+.suggestions .selected {
+  background-color: #b3dcff;
+}
+.field-hint {
+  @apply tw-absolute tw-z-[2000] tw-bg-white tw-px-3 tw-py-2 tw-rounded tw-shadow-lg tw-text-red-600 tw-text-sm;
+}
+.choices {
+  @apply tw-absolute tw-z-[2001] tw-overflow-y-auto tw-rounded tw-bg-white tw-shadow-xl tw-max-h-[240px] tw-min-w-[100px];
+}
+.choices button {
+  @apply tw-block tw-w-full tw-text-center tw-border-0 tw-bg-white tw-p-2 hover:tw-bg-sky-100;
+}
+#modalSignin input[readonly] {
+  cursor: pointer;
+}
+#googleSignInButton {
+  @apply tw-flex tw-justify-center tw-items-center tw-h-10 tw-rounded tw-cursor-pointer tw-text-sm tw-font-medium;
+  border: 1px solid #dadce0;
+}
+.live-dialog .modal {
+  display: block;
+  opacity: 1;
+  overflow: auto;
+}
+.live-dialog .modal.fade .modal-dialog {
+  transform: none;
+  animation: slide-in 0.24s ease;
+}
+@keyframes slide-in {
+  from {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+}
+#back-to-top {
+  transition: opacity 0.25s;
+}
+@media (max-width: 767px) {
+  .ui-datepicker-custom.ui-datepicker.ui-widget.ui-widget-content {
+    max-height: 95vh;
+    overflow-y: auto;
+    top: min(308px, calc(100dvh - 452px)) !important;
+  }
+}
+.cheapest-flight-area table tbody tr.no-data {
+  display: none !important;
+}
+.currencyChangeArea i.currency {
+  padding-left: 0 !important;
+}
+#back-to-top {
+  display: block;
+}
+.airlineHover {
+  position: relative;
+}
+.airline-name {
+  @apply tw-pointer-events-none tw-absolute tw-hidden tw-bg-white tw-rounded tw-shadow-md tw-px-3 tw-py-2 tw-text-sm tw-z-20 tw-whitespace-nowrap;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid #dedede;
+}
+.airlineHover img:hover + .airline-name {
+  @apply tw-block;
+}
