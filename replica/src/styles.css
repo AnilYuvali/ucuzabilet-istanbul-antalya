@@ -220,6 +220,55 @@
   display: inline-block;
   width: calc(var(--more-w) + 12px);
 }
+/* Question and answer table that closes the intro. It is solid white like the
+   search module, so it stays readable where it runs over the photo. The space
+   below it holds the control. */
+.route-facts {
+  padding: 6px 0 calc(var(--intro-lh) + 10px);
+}
+.route-facts table {
+  width: 100%;
+  border: 1px solid #d9e5ee;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.route-facts th,
+.route-facts td {
+  width: 50%;
+  padding: 9px 16px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left;
+  vertical-align: top;
+}
+.route-facts thead th {
+  padding-top: 11px;
+  padding-bottom: 11px;
+  background: #f3f8fb;
+  color: #174e76;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+}
+.route-facts tbody th,
+.route-facts tbody td {
+  border-top: 1px solid #ebebeb;
+}
+.route-facts tbody tr:first-child > * {
+  border-top-color: #e8ecf0;
+}
+.route-facts tbody th {
+  color: rgb(0 18 28 / 0.72);
+  text-wrap: balance;
+}
+.route-facts strong {
+  color: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+}
 .route-intro__toggle {
   position: absolute;
   right: 0;
@@ -283,6 +332,14 @@
   transform: rotate(-180deg);
 }
 @media (min-width: 768px) {
+  .route-facts th:first-child {
+    width: 56%;
+    padding-right: 8px;
+  }
+  .route-facts :is(th, td):last-child {
+    width: 44%;
+    padding-right: 8px;
+  }
   /* Room for the two closed lines between the H1 and the search tabs. */
   .route-lede + aside .searchFormPosition {
     padding-top: 115px !important;
@@ -322,6 +379,15 @@
   .route-intro {
     --intro-fade: 76px;
     font-size: 13px;
+  }
+  .route-facts tbody th,
+  .route-facts tbody td {
+    padding: 8px 12px;
+    line-height: 18px;
+  }
+  .route-facts thead th {
+    padding-right: 12px;
+    padding-left: 12px;
   }
   .route-lede + aside #cover-img.parallax-cover-image #searchForm,
   .route-lede + aside #searchForm {
