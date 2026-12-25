@@ -401,6 +401,67 @@ export default function Search({ mobile, visit }) {
               daha düşük. Önümüzdeki 2 ay içinde uçmak için en ucuz tarih ise
               1.249 TL ile 12 Ocak 2027 Salı.
             </p>
+            <div className="route-facts">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Soru</th>
+                    <th scope="col">Cevap</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">
+                      İstanbul’dan Antalya’ya en ucuz uçak bileti hangisi?
+                    </th>
+                    <td>
+                      Pegasus, Sabiha Gökçen – Antalya,{" "}
+                      <strong>1.249 TL</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      İstanbul’dan Antalya’ya en hızlı uçuş hangisi?
+                    </th>
+                    <td>
+                      AJet, Sabiha Gökçen – Antalya,{" "}
+                      <strong>1 saat 10 dakika</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      İstanbul - Antalya uçak bileti ortalama ne kadar?
+                    </th>
+                    <td>1.665 TL</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      İstanbul - Antalya uçuşu ortalama ne kadar sürüyor?
+                    </th>
+                    <td>1 saat 20 dakika</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      İstanbul’dan Antalya’ya günde ortalama kaç uçuş var?
+                    </th>
+                    <td>32 uçuş</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      İstanbul - Antalya arası uçuş mesafesi kaç km?
+                    </th>
+                    <td>481 km</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      İstanbul - Antalya uçuşlarında en çok tercih edilen hava
+                      yolu hangisi?
+                    </th>
+                    <td>Türk Hava Yolları</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </>
         }
       >
