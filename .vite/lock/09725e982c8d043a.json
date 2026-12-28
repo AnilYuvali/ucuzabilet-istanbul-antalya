@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/Users/anil.yuvali/Documents/ucuzabilet-istanbul-antalya",
+  "configFile": null,
+  "mode": "development",
+  "pid": 79644,
+  "startTime": "darwin:Mon Dec 28 14:49:01 2026",
+  "urls": {
+    "local": [
+      "http://127.0.0.1:5173/"
+    ],
+    "network": []
+  }
+}
