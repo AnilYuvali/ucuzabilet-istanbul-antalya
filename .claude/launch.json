@@ -5,7 +5,29 @@
       "name": "replica-vite",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "replica", "run", "dev", "--", "--host", "127.0.0.1", "--port", "5173", "--strictPort"],
-      "port": 5173
+      "port": 5173,
+      "autoPort": false
+    },
+    {
+      "name": "replica-vite-claude-opus",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "replica", "run", "dev", "--", "--host", "127.0.0.1", "--port", "5174", "--strictPort"],
+      "port": 5174,
+      "autoPort": false
+    },
+    {
+      "name": "replica-vite-claude-fable",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "replica", "run", "dev", "--", "--host", "127.0.0.1", "--port", "5175", "--strictPort"],
+      "port": 5175,
+      "autoPort": false
+    },
+    {
+      "name": "replica-vite-codex-astra",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "replica", "run", "dev", "--", "--host", "127.0.0.1", "--port", "5176", "--strictPort"],
+      "port": 5176,
+      "autoPort": false
     }
   ]
 }

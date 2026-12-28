@@ -9,8 +9,14 @@ const index = path.join(dist, "client", "index.html");
 const worker = path.join(root, "worker", "index.js");
 const hosting = path.join(root, ".openai", "hosting.json");
 
-for (const file of [index, worker, hosting]) {
+for (const file of [index, worker]) {
   if (!existsSync(file)) throw new Error("Missing Sites build input: " + file);
+}
+
+// Sites packaging is optional: it only runs when a hosting config is present.
+if (!existsSync(hosting)) {
+  console.log("Skipped Sites packaging: .openai/hosting.json not found");
+  process.exit(0);
 }
 
 mkdirSync(path.join(dist, "server"), { recursive: true });
