@@ -1,4 +1,5 @@
 import { Money } from "./Money";
+import FareComparison from "./FareComparison";
 import Tickets from "./Tickets";
 export function Header({ open, toggle, currency }) {
   return (
@@ -2509,6 +2510,7 @@ export function Body({ mobile, graph, promotions, faq, visit, send, reset }) {
               </table>{" "}
             </div>{" "}
           </div>{" "}
+          <FareComparison />
           <div className={"col-md-12 mt-1 mb-3 cheapestFromTo"}>
             {" "}
             <div
