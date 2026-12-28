@@ -4,7 +4,7 @@ A recreation of the İstanbul–Antalya route page built with React and Tailwind
 
 The editable source, local assets, and build scripts are in `replica/`.
 
-Every push to `main` builds `replica/` and publishes it to [GitHub Pages](https://anilyuvali.github.io/ucuzabilet-istanbul-antalya/) through `.github/workflows/pages.yml`. Other branches do not publish there. The prebuilt files in the repository root are no longer used for GitHub Pages.
+Every push to `main` builds `replica/` and publishes it to [GitHub Pages](https://anilyuvali.github.io/ucuzabilet-istanbul-antalya/) through `.github/workflows/pages.yml`. Other branches do not publish there.
 
 ## Run locally
 
