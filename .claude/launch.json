@@ -28,6 +28,13 @@
       "runtimeArgs": ["--prefix", "replica", "run", "dev", "--", "--host", "127.0.0.1", "--port", "5176", "--strictPort"],
       "port": 5176,
       "autoPort": false
+    },
+    {
+      "name": "replica-vite-claude-opus-juice-design",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "replica", "run", "dev", "--", "--host", "127.0.0.1", "--port", "5177", "--strictPort"],
+      "port": 5177,
+      "autoPort": false
     }
   ]
 }
