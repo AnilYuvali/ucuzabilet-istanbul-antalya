@@ -1,14 +1,17 @@
-.fc {
+.fare-section {
   --ink: #00203b;
   --blue: #0063b5;
   --muted: #536b7d;
   --edge: #d7e2ec;
   --sky: #f0f8ff;
   color: var(--ink);
-  margin: 16px 0 28px;
+  margin: 0 0 28px;
   scroll-margin-top: 24px;
   line-height: 1.5;
   container-type: inline-size;
+}
+.fc {
+  margin-top: 16px;
 }
 .fc .fc-heading {
   color: var(--ink);
@@ -1001,10 +1004,10 @@
   }
 }
 @media (max-width: 575px) {
-  .fc.col-md-12 {
+  .fare-section.col-md-12 {
     padding: 0 30px;
   }
-  body:has(.fc[data-in-view]) #back-to-top {
+  body:has(.fare-section[data-in-view]) #back-to-top {
     right: 0;
     padding: 7px 4px 7px 6px;
     border-radius: 20px 0 0 20px;

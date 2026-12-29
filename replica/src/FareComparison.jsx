@@ -1,11 +1,4 @@
-import {
-  useContext,
-  useEffect,
-  useLayoutEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { useContext, useLayoutEffect, useId, useRef, useState } from "react";
 import { convert, Currency } from "./Money";
 import {
   airlines,
@@ -13,7 +6,7 @@ import {
   compareFares,
   initialFilters,
 } from "./monthlyFares";
-import "./fareComparison.css";
+import FareSection from "./FareSection";
 
 const monthNames =
   "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split(
@@ -576,17 +569,6 @@ function FareTable({ periods, format, unit }) {
 }
 
 export default function FareComparison() {
-  const section = useRef(null);
-  useEffect(() => {
-    const element = section.current;
-    if (location.hash === "#" + element.id) element.scrollIntoView();
-    // Keep the site's floating scroll control clear of the last month on phones.
-    const observer = new IntersectionObserver(([entry]) => {
-      element.toggleAttribute("data-in-view", entry.isIntersecting);
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
   const [tableView, setTableView] = useState(false);
   const [period, setPeriod] = useState("next");
   const [filters, setFilters] = useState(initialFilters);
@@ -608,133 +590,130 @@ export default function FareComparison() {
       ? "Haziran – Kasım 2026"
       : "25 Aralık 2026 – 31 Mayıs 2027";
   return (
-    <section
-      ref={section}
+    <FareSection
       id="fiyat-karsilastirma"
-      className="col-md-12 fc"
-      aria-labelledby="fc-heading"
+      className="fc"
+      labelledBy="fc-heading"
     >
-      <div className="fc-panel">
-        <div className="fc-intro">
-          <h2 id="fc-heading" className="fc-heading">
-            İstanbul'dan Antalya'ya Uçak Bileti Ne Kadar?
-          </h2>
-          <div className="fc-copy">
-            <p>
-              İstanbul'dan Antalya'ya tek yön uçak bileti fiyatları genellikle
-              1.500&nbsp;TL ile 3.500&nbsp;TL arasında değişiyor. Ortalama bilet
-              fiyatı kışın 1.650&nbsp;TL, ilkbaharda 2.100&nbsp;TL, yazın
-              3.050&nbsp;TL ve sonbaharda 2.000&nbsp;TL seviyesinde. Hafta içi
-              uçuşlarda ortalama fiyat 2.000&nbsp;TL iken hafta sonu
-              2.700&nbsp;TL'ye yükseliyor.
-            </p>
-            <p>
-              Son 6 ayda en ucuz bilet 1.090&nbsp;TL, en pahalı bilet ise
-              5.990&nbsp;TL oldu. Önümüzdeki 6 ayda en düşük fiyatın 9 Şubat
-              2027'de 1.150&nbsp;TL, en yüksek fiyatın ise 15 Mayıs 2027'de
-              6.250&nbsp;TL olması bekleniyor.
-            </p>
-            <p>
-              Havayollarına göre ortalama bilet fiyatları Türk Hava Yolları'nda
-              2.650&nbsp;TL, Pegasus'ta 2.100&nbsp;TL, Sunexpress'te
-              1.950&nbsp;TL ve AJet'te 1.850&nbsp;TL.
-            </p>
-          </div>
-        </div>
-        <div className="fc-top">
-          <h3>
-            <Icon name={tableView ? "table" : "chart"} size={23} />
-            Aylık fiyat değişimi
-          </h3>
-          <div className="fc-controls">
-            {!tableView && (
-              <div role="group" aria-label="Fiyat dönemi" className="fc-period">
-                {["past", "next"].map((key) => (
-                  <button
-                    type="button"
-                    key={key}
-                    aria-pressed={period === key}
-                    onClick={() => setPeriod(key)}
-                  >
-                    {key === "past" ? "Geçmiş 6 ay" : "Önümüzdeki 6 ay"}
-                  </button>
-                ))}
-              </div>
-            )}
-            <div role="group" aria-label="Fiyat görünümü" className="fc-view">
-              <button
-                type="button"
-                aria-pressed={!tableView}
-                onClick={() => setTableView(false)}
-              >
-                <Icon name="chart" size={16} />
-                Grafik
-              </button>
-              <button
-                type="button"
-                aria-pressed={tableView}
-                onClick={() => setTableView(true)}
-              >
-                <Icon name="table" size={16} />
-                Tablo
-              </button>
-            </div>
-          </div>
-        </div>
-        <FareFilters filters={filters} onChange={setFilters} />
-        {rows.length ? (
-          <>
-            {tableView && (
-              <FareTable periods={periods} format={format} unit={unit} />
-            )}
-            <div className="fc-results" hidden={tableView}>
-              <div className="fc-options">
-                <div
-                  className="fc-metrics"
-                  role="radiogroup"
-                  aria-label="Fiyat türü"
-                >
-                  {Object.entries(metrics).map(([key, title]) => (
-                    <label key={key}>
-                      <input
-                        type="radio"
-                        name={metricGroup}
-                        value={key}
-                        checked={key === metric}
-                        onChange={() => setMetric(key)}
-                      />
-                      {title}
-                    </label>
-                  ))}
-                </div>
-                <span>{range}</span>
-              </div>
-              <FareChart
-                key={period + metric + JSON.stringify(filters)}
-                rows={rows}
-                metric={metric}
-                format={format}
-                unit={unit}
-              />
-            </div>
-          </>
-        ) : (
-          <div role="status" className="fc-empty">
-            <Icon name="airline" size={30} />
-            <strong>Bu filtrelerle eşleşen uçuş bulunamadı.</strong>
-            <span>
-              {filters.cabin === "Business"
-                ? "Business sınıfı için İstanbul Havalimanı (IST) ve Türk Hava Yolları’nı seçin."
-                : "Seçtiğiniz havayolu için diğer kalkış havalimanını deneyin."}
-            </span>
-          </div>
-        )}
-        <div className="fc-info">
-          <Icon name="info" size={16} />
-          Havayolu, havalimanı ve uçuş sınıfı filtrelerini kullanarak İstanbul -
-          Antalya uçak bileti fiyatlarını aylara göre karşılaştırın.
+      <div className="fc-intro">
+        <h2 id="fc-heading" className="fc-heading">
+          İstanbul'dan Antalya'ya Uçak Bileti Ne Kadar?
+        </h2>
+        <div className="fc-copy">
+          <p>
+            İstanbul'dan Antalya'ya tek yön uçak bileti fiyatları genellikle
+            1.500&nbsp;TL ile 3.500&nbsp;TL arasında değişiyor. Ortalama bilet
+            fiyatı kışın 1.650&nbsp;TL, ilkbaharda 2.100&nbsp;TL, yazın
+            3.050&nbsp;TL ve sonbaharda 2.000&nbsp;TL seviyesinde. Hafta içi
+            uçuşlarda ortalama fiyat 2.000&nbsp;TL iken hafta sonu
+            2.700&nbsp;TL'ye yükseliyor.
+          </p>
+          <p>
+            Son 6 ayda en ucuz bilet 1.090&nbsp;TL, en pahalı bilet ise
+            5.990&nbsp;TL oldu. Önümüzdeki 6 ayda en düşük fiyatın 9 Şubat
+            2027'de 1.150&nbsp;TL, en yüksek fiyatın ise 15 Mayıs 2027'de
+            6.250&nbsp;TL olması bekleniyor.
+          </p>
+          <p>
+            Havayollarına göre ortalama bilet fiyatları Türk Hava Yolları'nda
+            2.650&nbsp;TL, Pegasus'ta 2.100&nbsp;TL, Sunexpress'te 1.950&nbsp;TL
+            ve AJet'te 1.850&nbsp;TL.
+          </p>
         </div>
       </div>
-    </section>
+      <div className="fc-top">
+        <h3>
+          <Icon name={tableView ? "table" : "chart"} size={23} />
+          Aylık fiyat değişimi
+        </h3>
+        <div className="fc-controls">
+          {!tableView && (
+            <div role="group" aria-label="Fiyat dönemi" className="fc-period">
+              {["past", "next"].map((key) => (
+                <button
+                  type="button"
+                  key={key}
+                  aria-pressed={period === key}
+                  onClick={() => setPeriod(key)}
+                >
+                  {key === "past" ? "Geçmiş 6 ay" : "Önümüzdeki 6 ay"}
+                </button>
+              ))}
+            </div>
+          )}
+          <div role="group" aria-label="Fiyat görünümü" className="fc-view">
+            <button
+              type="button"
+              aria-pressed={!tableView}
+              onClick={() => setTableView(false)}
+            >
+              <Icon name="chart" size={16} />
+              Grafik
+            </button>
+            <button
+              type="button"
+              aria-pressed={tableView}
+              onClick={() => setTableView(true)}
+            >
+              <Icon name="table" size={16} />
+              Tablo
+            </button>
+          </div>
+        </div>
+      </div>
+      <FareFilters filters={filters} onChange={setFilters} />
+      {rows.length ? (
+        <>
+          {tableView && (
+            <FareTable periods={periods} format={format} unit={unit} />
+          )}
+          <div className="fc-results" hidden={tableView}>
+            <div className="fc-options">
+              <div
+                className="fc-metrics"
+                role="radiogroup"
+                aria-label="Fiyat türü"
+              >
+                {Object.entries(metrics).map(([key, title]) => (
+                  <label key={key}>
+                    <input
+                      type="radio"
+                      name={metricGroup}
+                      value={key}
+                      checked={key === metric}
+                      onChange={() => setMetric(key)}
+                    />
+                    {title}
+                  </label>
+                ))}
+              </div>
+              <span>{range}</span>
+            </div>
+            <FareChart
+              key={period + metric + JSON.stringify(filters)}
+              rows={rows}
+              metric={metric}
+              format={format}
+              unit={unit}
+            />
+          </div>
+        </>
+      ) : (
+        <div role="status" className="fc-empty">
+          <Icon name="airline" size={30} />
+          <strong>Bu filtrelerle eşleşen uçuş bulunamadı.</strong>
+          <span>
+            {filters.cabin === "Business"
+              ? "Business sınıfı için İstanbul Havalimanı (IST) ve Türk Hava Yolları’nı seçin."
+              : "Seçtiğiniz havayolu için diğer kalkış havalimanını deneyin."}
+          </span>
+        </div>
+      )}
+      <div className="fc-info">
+        <Icon name="info" size={16} />
+        Havayolu, havalimanı ve uçuş sınıfı filtrelerini kullanarak İstanbul -
+        Antalya uçak bileti fiyatlarını aylara göre karşılaştırın.
+      </div>
+    </FareSection>
   );
 }
