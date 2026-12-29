@@ -1,0 +1,127 @@
+.direct-flights h3 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 21px;
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  text-wrap: balance;
+}
+.direct-schedule {
+  --inset: clamp(12px, 2.4cqi, 24px);
+  --radius: 24px;
+  margin-top: var(--fc-spacing);
+  padding: 16px var(--inset);
+  border-radius: 40px;
+  background: #f4f8fb;
+  color: #00121c;
+}
+.direct-schedule table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+}
+.direct-schedule thead th {
+  padding: 0 var(--inset) 12px;
+  font-weight: 650;
+}
+.direct-schedule tbody :is(th, td) {
+  height: 68px;
+  padding: 10px var(--inset);
+  vertical-align: middle;
+  background: #fff;
+  font-weight: 400;
+  color: #666;
+}
+.direct-schedule tbody th {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.direct-schedule tbody td:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: #00121c;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.direct-carrier {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.direct-carrier img {
+  flex: none;
+  object-fit: contain;
+}
+.direct-departure {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.direct-schedule time {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 700px) {
+  .direct-schedule {
+    --radius: 18px;
+    border-radius: 28px;
+    padding-block: 8px;
+  }
+  .direct-schedule table {
+    font-size: 13px;
+  }
+}
+@container (max-width: 600px) {
+  .direct-flights h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+  .direct-schedule {
+    padding: 8px;
+    border-radius: 24px;
+  }
+  .direct-schedule thead {
+    @apply tw-sr-only;
+  }
+  .direct-schedule table,
+  .direct-schedule tbody {
+    display: block;
+  }
+  .direct-schedule tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px 8px;
+    padding: 14px;
+    border-radius: 16px;
+    background: white;
+  }
+  .direct-schedule tr + tr {
+    margin-top: 8px;
+  }
+  .direct-schedule tbody :is(th, td) {
+    height: auto;
+    padding: 0;
+  }
+  .direct-schedule tbody :is(th, td)::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    display: block;
+    margin-bottom: 2px;
+    color: #00121c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 17px;
+  }
+  .direct-schedule td:nth-child(even) {
+    text-align: right;
+  }
+  .direct-schedule tbody td:last-child {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .direct-carrier {
+    gap: 6px;
+  }
+}
