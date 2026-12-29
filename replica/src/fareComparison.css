@@ -10,24 +10,34 @@
   line-height: 1.5;
   container-type: inline-size;
 }
-.fc h2 {
+.fc .fc-heading {
   color: var(--ink);
   font-size: 23px;
   font-weight: 700;
   line-height: 1.32;
   letter-spacing: -0.55px;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   text-wrap: balance;
+}
+.fc-intro {
+  padding-bottom: var(--fc-spacing);
+  margin-bottom: var(--fc-spacing);
+  border-bottom: 1px solid #e6edf3;
+}
+.fc-copy {
+  display: grid;
+  gap: 8px;
 }
 .fc-copy p {
   color: #364754;
   font-size: 15px;
   line-height: 1.65;
-  margin: 0 0 9px;
+  margin: 0;
+  text-wrap: pretty;
 }
 .fc-panel {
-  padding: 22px 26px 26px;
-  margin-top: 22px;
+  --fc-spacing: 20px;
+  padding: 24px 26px 18px;
   background: #fff;
   border: 1px solid var(--edge);
   border-radius: 16px;
@@ -65,7 +75,6 @@
 .fc h3,
 .fc-period,
 .fc-filters,
-.fc button.fc-reset,
 .fc-metrics,
 .fc-metrics label,
 .fc-flight,
@@ -218,6 +227,10 @@
     transform 0.18s ease,
     visibility 0s linear 0.18s;
 }
+.fc-field:nth-child(even) .fc-menu {
+  left: auto;
+  right: 0;
+}
 .fc-menu[data-above] {
   top: auto;
   bottom: calc(100% + 8px);
@@ -302,10 +315,6 @@
     gap: 10px;
     padding-inline: 10px;
   }
-  .fc-field:nth-child(even) .fc-menu {
-    left: auto;
-    right: 0;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .fc-menu,
@@ -314,21 +323,6 @@
   .fc-face svg:last-child {
     transition: none;
   }
-}
-.fc button.fc-reset {
-  color: var(--blue);
-  font-size: 13px;
-  font-weight: 600;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 4px;
-}
-.fc-reset:enabled:hover {
-  text-decoration: underline;
-}
-.fc button.fc-reset:disabled {
-  color: #728495;
-  cursor: default;
 }
 .fc-results {
   display: grid;
@@ -630,11 +624,13 @@
   color: var(--muted);
   align-items: flex-start;
   gap: 8px;
-  margin: 12px 2px 0;
+  margin-top: var(--fc-spacing);
+  padding-top: 14px;
+  border-top: 1px solid #e6edf3;
 }
 .fc-info svg {
   margin-top: 2px;
-  color: #5f809d;
+  color: var(--blue);
 }
 .fc-empty {
   display: flex;
@@ -649,16 +645,6 @@
 .fc-empty strong {
   font-size: 16px;
   color: var(--ink);
-}
-.fc-empty button {
-  border-radius: 9px;
-  background: var(--blue);
-  color: white;
-  padding: 11px 18px;
-  font-weight: 600;
-}
-.fc-empty button:hover {
-  background: #004f91;
 }
 @container (max-width:1060px) {
   .fc-results {
@@ -709,14 +695,6 @@
     padding-bottom: 14px;
     margin: 15px 0 10px;
   }
-  .fc-panel {
-    position: relative;
-  }
-  .fc button.fc-reset {
-    position: absolute;
-    right: 20px;
-    top: 13px;
-  }
   .fc-top {
     flex-direction: column;
     align-items: stretch;
@@ -755,9 +733,6 @@
 @container (min-width:506px) and (max-width:640px) {
   .fc-panel {
     padding: 16px;
-  }
-  .fc button.fc-reset {
-    top: 9px;
   }
   .fc-ticket {
     padding: 15px;
@@ -799,7 +774,7 @@
   }
 }
 @container (max-width:505px) {
-  .fc h2 {
+  .fc .fc-heading {
     font-size: 20px;
     letter-spacing: -0.4px;
     margin-bottom: 10px;
@@ -809,16 +784,13 @@
     line-height: 1.6;
   }
   .fc-panel {
+    --fc-spacing: 16px;
     padding: 16px 14px;
-    margin-top: 16px;
   }
   .fc-info {
+    padding-top: 12px;
     font-size: 12px;
     line-height: 18px;
-  }
-  .fc button.fc-reset {
-    right: 12px;
-    top: 9px;
   }
   .fc h3 {
     font-size: 16px;
@@ -997,9 +969,6 @@
   }
   .fc h3 {
     font-size: 15px;
-  }
-  .fc h3 svg {
-    display: none;
   }
   .fc-others strong {
     font-size: 13px;

@@ -52,7 +52,6 @@ const icons = {
     "M7 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM4.5 9l2 7a3 3 0 0 0 3 2h8M9 9l1.4 5h7a2 2 0 0 1 2 1.4l1.6 5.1M13 18v3.5M9 21.5h8",
   day: "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm2-3v6m10-6v6M3 11h18M8 15h.1m4 0h.1m4 0h.1",
   down: "m6 9 6 6 6-6",
-  reset: "M3 4v6h6M3 10a9 9 0 1 1 1.2 7",
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-10-1v5m0-9v.3",
   arrow: "M3 12h18m-6-6 6 6-6 6",
   tag: "M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1ZM8 8h.1",
@@ -260,7 +259,7 @@ function FarePicker({ field, value, onChange }) {
   );
 }
 
-function FareFilters({ filters, onChange, reset }) {
+function FareFilters({ filters, onChange }) {
   return (
     <div className="fc-filters">
       {Object.keys(fields).map((key) => (
@@ -271,15 +270,6 @@ function FareFilters({ filters, onChange, reset }) {
           onChange={(value) => onChange({ ...filters, [key]: value })}
         />
       ))}
-      <button
-        className="fc-reset"
-        type="button"
-        disabled={!Object.values(filters).some(Boolean)}
-        onClick={reset}
-        aria-label="Filtreleri sıfırla"
-      >
-        <Icon name="reset" size={17} /> Sıfırla
-      </button>
     </div>
   );
 }
@@ -613,9 +603,6 @@ export default function FareComparison() {
   };
   const rows = periods[period];
   const metricGroup = useId();
-  function reset() {
-    setFilters(initialFilters);
-  }
   const range =
     period === "past"
       ? "Haziran – Kasım 2026"
@@ -627,27 +614,33 @@ export default function FareComparison() {
       className="col-md-12 fc"
       aria-labelledby="fc-heading"
     >
-      <h2 id="fc-heading">İstanbul'dan Antalya'ya Uçak Bileti Ne Kadar?</h2>
-      <div className="fc-copy">
-        <p>
-          İstanbul'dan Antalya'ya tek yön uçak bileti fiyatları genellikle 1.500
-          TL ile 3.500 TL arasında değişiyor. Ortalama bilet fiyatı kışın 1.650
-          TL, ilkbaharda 2.100 TL, yazın 3.050 TL ve sonbaharda 2.000 TL
-          seviyesinde. Hafta içi uçuşlarda ortalama fiyat 2.000 TL iken hafta
-          sonu 2.700 TL'ye yükseliyor.
-        </p>
-        <p>
-          Son 6 ayda en ucuz bilet 1.090 TL, en pahalı bilet ise 5.990 TL oldu.
-          Önümüzdeki 6 ayda en düşük fiyatın 9 Şubat 2027'de 1.150 TL, en yüksek
-          fiyatın ise 15 Mayıs 2027'de 6.250 TL olması bekleniyor.
-        </p>
-        <p>
-          Havayollarına göre ortalama bilet fiyatları Türk Hava Yolları'nda
-          2.650 TL, Pegasus'ta 2.100 TL, Sunexpress'te 1.950 TL ve AJet'te 1.850
-          TL.
-        </p>
-      </div>
       <div className="fc-panel">
+        <div className="fc-intro">
+          <h2 id="fc-heading" className="fc-heading">
+            İstanbul'dan Antalya'ya Uçak Bileti Ne Kadar?
+          </h2>
+          <div className="fc-copy">
+            <p>
+              İstanbul'dan Antalya'ya tek yön uçak bileti fiyatları genellikle
+              1.500&nbsp;TL ile 3.500&nbsp;TL arasında değişiyor. Ortalama bilet
+              fiyatı kışın 1.650&nbsp;TL, ilkbaharda 2.100&nbsp;TL, yazın
+              3.050&nbsp;TL ve sonbaharda 2.000&nbsp;TL seviyesinde. Hafta içi
+              uçuşlarda ortalama fiyat 2.000&nbsp;TL iken hafta sonu
+              2.700&nbsp;TL'ye yükseliyor.
+            </p>
+            <p>
+              Son 6 ayda en ucuz bilet 1.090&nbsp;TL, en pahalı bilet ise
+              5.990&nbsp;TL oldu. Önümüzdeki 6 ayda en düşük fiyatın 9 Şubat
+              2027'de 1.150&nbsp;TL, en yüksek fiyatın ise 15 Mayıs 2027'de
+              6.250&nbsp;TL olması bekleniyor.
+            </p>
+            <p>
+              Havayollarına göre ortalama bilet fiyatları Türk Hava Yolları'nda
+              2.650&nbsp;TL, Pegasus'ta 2.100&nbsp;TL, Sunexpress'te
+              1.950&nbsp;TL ve AJet'te 1.850&nbsp;TL.
+            </p>
+          </div>
+        </div>
         <div className="fc-top">
           <h3>
             <Icon name={tableView ? "table" : "chart"} size={23} />
@@ -688,7 +681,7 @@ export default function FareComparison() {
             </div>
           </div>
         </div>
-        <FareFilters filters={filters} onChange={setFilters} reset={reset} />
+        <FareFilters filters={filters} onChange={setFilters} />
         {rows.length ? (
           <>
             {tableView && (
@@ -734,16 +727,13 @@ export default function FareComparison() {
                 ? "Business sınıfı için İstanbul Havalimanı (IST) ve Türk Hava Yolları’nı seçin."
                 : "Seçtiğiniz havayolu için diğer kalkış havalimanını deneyin."}
             </span>
-            <button type="button" onClick={reset}>
-              Filtreleri sıfırla
-            </button>
           </div>
         )}
-      </div>
-      <div className="fc-info">
-        <Icon name="info" size={16} />
-        Havayolu, havalimanı ve uçuş sınıfı filtrelerini kullanarak İstanbul -
-        Antalya uçak bileti fiyatlarını aylara göre karşılaştırın.
+        <div className="fc-info">
+          <Icon name="info" size={16} />
+          Havayolu, havalimanı ve uçuş sınıfı filtrelerini kullanarak İstanbul -
+          Antalya uçak bileti fiyatlarını aylara göre karşılaştırın.
+        </div>
       </div>
     </section>
   );
