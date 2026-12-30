@@ -1,6 +1,7 @@
 import { Currency } from "./Money";
 import { useState, useEffect } from "react";
 import { Header, Body, Footer, Locale, Signin, Loading } from "./Views";
+import { AirlineFlights, selectedCarrier } from "./ActiveAirlines";
 import Search from "./Search";
 import { Fares, Promotions } from "./Offers";
 
@@ -127,16 +128,22 @@ export default function App() {
       <Header open={menu} toggle={() => showMenu(!menu)} currency={currency} />
       <Currency.Provider value={currency}>
         <main>
-          <Search mobile={mobile} visit={visit} />
-          <Body
-            mobile={mobile}
-            graph={<Fares visit={visit} />}
-            promotions={<Promotions mobile={mobile} />}
-            faq={faq}
-            visit={visit}
-            send={send}
-            reset={() => {}}
-          />
+          {selectedCarrier ? (
+            <AirlineFlights carrier={selectedCarrier} />
+          ) : (
+            <>
+              <Search mobile={mobile} visit={visit} />
+              <Body
+                mobile={mobile}
+                graph={<Fares visit={visit} />}
+                promotions={<Promotions mobile={mobile} />}
+                faq={faq}
+                visit={visit}
+                send={send}
+                reset={() => {}}
+              />
+            </>
+          )}
         </main>
       </Currency.Provider>
       <Footer />
