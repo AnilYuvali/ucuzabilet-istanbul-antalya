@@ -500,10 +500,10 @@
   outline-offset: 2px;
 }
 
-/* Questions continue the info line: same rule, icon column and text edge. */
 .flight-services .fc-info svg {
   flex: none;
 }
+/* Questions continue the info line: same icon column and text edge. */
 .sv-faq {
   margin: 14px 0 -8px;
 }
