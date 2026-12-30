@@ -19,7 +19,7 @@ const row = ({ carrier, date, time, price }) => [
 ];
 
 test("the cheapest flights are the ones the section copy quotes", () => {
-  const flights = cheapestFlights(season);
+  const flights = cheapestFlights({ ...season, to: day(31) });
   assert.deepEqual(flights.slice(0, 4).map(row), [
     ["VF", 12, "07:30", 1490],
     ["VF", 12, "21:55", 1490],

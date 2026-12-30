@@ -11,12 +11,14 @@ import { offset, stamp, today } from "./Calendar";
 import { Currency, convert } from "./Money";
 import { FarePicker, Icon } from "./FarePicker";
 import FareSection from "./FareSection";
+import Faq from "./Faq";
 import {
   airlinesFirst,
   cheapestFlights,
   flightsOn,
   roundTrips,
 } from "./lowestFares";
+import { questions } from "./cheapestFaq";
 import "./cheapestFlights.css";
 
 // Tickets are on sale from tomorrow for the next 26 weeks.
@@ -785,6 +787,7 @@ export default function CheapestFlights() {
           ilgili biletin arama sayfasına geçin.
         </span>
       </div>
+      <Faq questions={questions} />
     </FareSection>
   );
 }
