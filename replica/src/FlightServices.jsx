@@ -445,7 +445,7 @@ export default function FlightServices() {
       labelledBy="services-heading"
     >
       <h2 className="fare-subheading" id="services-heading">
-        İstanbul'dan Antalya'ya Uçuşlardaki Servisler Nelerdir?
+        İstanbul - Antalya Uçuşlarında Sunulan Servisler Nelerdir?
       </h2>
       <div className="fc-copy">
         <p>
