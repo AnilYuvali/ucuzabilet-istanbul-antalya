@@ -12,6 +12,7 @@ import { Icon } from "./FarePicker";
 import FareSection from "./FareSection";
 import { departures } from "./airlineSchedule";
 import { bagSizes, bagStep, compareServices } from "./farePackages";
+import { questions } from "./servicesFaq";
 import "./flightServices.css";
 
 const extras = { seat: ["Koltuk seçimi", "cabin"], meal: ["İkram", "cup"] };
@@ -411,6 +412,33 @@ function Option({
   );
 }
 
+// A closed answer stays in the page and is only hidden visually. Questions open
+// independently, so the one being tapped never moves.
+function Question({ question, answer }) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="sv-question" data-open={open}>
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen(!open)}
+        >
+          <Icon name="down" size={16} />
+          <span>{question}</span>
+        </button>
+      </h3>
+      <div id={id} className="sv-answer">
+        <div>
+          <p>{answer}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function FlightServices() {
   const unit = useContext(Currency);
   const [need, setNeed] = useState({
@@ -566,6 +594,11 @@ export default function FlightServices() {
           buna göre güncellensin; böylece uçuşları yalnızca bilet fiyatına göre
           değil, ödeyeceğiniz gerçek tutara göre karşılaştırın.
         </span>
+      </div>
+      <div className="fc sv-faq">
+        {questions.map((item) => (
+          <Question key={item.question} {...item} />
+        ))}
       </div>
     </FareSection>
   );

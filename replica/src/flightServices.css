@@ -500,6 +500,82 @@
   outline-offset: 2px;
 }
 
+/* Questions continue the info line: same rule, icon column and text edge. */
+.flight-services .fc-info svg {
+  flex: none;
+}
+.sv-faq {
+  margin: 14px 0 -8px;
+}
+.sv-question {
+  border-top: 1px solid #e6edf3;
+}
+.sv-faq h3 {
+  display: block;
+  color: #2b4053;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.sv-faq button {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 6px;
+  text-align: left;
+}
+.sv-faq button:focus-visible {
+  outline-offset: -2px;
+}
+.sv-faq button span {
+  text-wrap: pretty;
+}
+.sv-faq h3 svg {
+  width: 16px;
+  margin-top: 2px;
+  color: #7c93a5;
+  transform: rotate(-90deg);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.25, 1),
+    color 0.15s;
+}
+.sv-faq button:is(:hover, [aria-expanded="true"]),
+.sv-faq button:is(:hover, [aria-expanded="true"]) svg {
+  color: var(--blue);
+}
+.sv-faq button[aria-expanded="true"] svg {
+  transform: none;
+}
+.sv-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.22s cubic-bezier(0.2, 0.7, 0.25, 1),
+    opacity 0.18s ease,
+    visibility 0.22s;
+}
+.sv-question[data-open="true"] .sv-answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+.sv-answer > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.sv-answer p {
+  margin: 0;
+  padding: 0 0 12px 24px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
 @container (max-width: 1000px) {
   .sv-board {
     --columns: minmax(168px, 1.45fr) minmax(80px, 0.7fr) minmax(98px, 0.85fr)
@@ -693,6 +769,12 @@
   .sv-foot dl div {
     justify-content: space-between;
   }
+  .sv-faq {
+    margin-top: 12px;
+  }
+  .sv-faq h3 {
+    font-size: 13px;
+  }
 }
 @container (max-width: 310px) {
   .sv-table tr {
@@ -720,7 +802,9 @@
 @media (prefers-reduced-motion: reduce) {
   .sv-compare :is(.sv-add, .sv-toggle svg, .sv-bar i),
   .sv-option,
-  .sv-service {
+  .sv-service,
+  .sv-answer,
+  .sv-faq h3 svg {
     transition: none;
   }
   .sv-bar i + i,
