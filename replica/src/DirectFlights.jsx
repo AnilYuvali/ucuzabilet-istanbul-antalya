@@ -22,7 +22,7 @@ export default function DirectFlights() {
       className="direct-flights"
       labelledBy="direct-flights-heading"
     >
-      <h3 id="direct-flights-heading">
+      <h3 className="fare-subheading" id="direct-flights-heading">
         İstanbul'dan Antalya'ya Direkt Uçuş Var mı?
       </h3>
       <div className="fc-copy">

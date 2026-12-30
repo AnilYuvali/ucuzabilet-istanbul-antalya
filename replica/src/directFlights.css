@@ -1,4 +1,4 @@
-.direct-flights h3 {
+.fare-section .fare-subheading {
   margin: 0 0 12px;
   color: var(--ink);
   font-size: 21px;
@@ -74,7 +74,7 @@
   }
 }
 @container (max-width: 600px) {
-  .direct-flights h3 {
+  .fare-section .fare-subheading {
     font-size: 19px;
     margin-bottom: 10px;
   }
