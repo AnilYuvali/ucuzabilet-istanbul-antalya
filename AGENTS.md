@@ -24,7 +24,6 @@ Her ajan kendi klasöründe ve kendi branch'inde çalışır. Başka bir worktre
 | `.worktrees/Claude Opus` | `claude-opus` | 5174 |
 | `.worktrees/Claude Fable` | `claude-fable` | 5175 |
 | `.worktrees/Codex Astra` | `codex-astra` | 5176 |
-| `.worktrees/Claude Opus Juice Design` | `claude-opus-juice-design` | 5177 |
 
 - 5173 yalnızca `main` içindir. Port doluysa başka porta geçme; portu hangi klasördeki sürecin tuttuğunu bul ve kullanıcıya söyle. Kendi başlatmadığın bir süreci izinsiz durdurma.
 - Port, klasör adına göre `replica/vite.config.mjs` içindeki `worktreePorts` listesinden seçilir. Listede olmayan ya da adı değişen klasör 5173'e düşer ve `main` ile çakışır.
