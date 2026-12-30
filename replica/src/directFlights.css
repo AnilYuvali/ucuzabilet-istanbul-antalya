@@ -59,7 +59,7 @@
 }
 .direct-departure {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
 }
 .direct-schedule tbody .direct-action {
   width: 1px;
