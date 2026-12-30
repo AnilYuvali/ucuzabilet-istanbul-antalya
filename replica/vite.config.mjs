@@ -9,7 +9,6 @@ const worktreePorts = {
   "Claude Opus": 5174,
   "Claude Fable": 5175,
   "Codex Astra": 5176,
-  "Claude Opus Juice Design": 5177,
 };
 const checkout = path.basename(path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
 
