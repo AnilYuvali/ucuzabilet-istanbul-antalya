@@ -1,3 +1,4 @@
+import { Icon } from "./FarePicker";
 import FareSection from "./FareSection";
 import { airlines } from "./monthlyFares";
 import "./directFlights.css";
@@ -9,11 +10,39 @@ const headers = [
   "Bilet Fiyatı",
 ];
 const flights = [
-  { airline: "PC", date: "29 Aralık 2026", time: "06:15", price: "1.890 TL" },
-  { airline: "TK", date: "29 Aralık 2026", time: "07:05", price: "2.450 TL" },
-  { airline: "XQ", date: "29 Aralık 2026", time: "09:20", price: "1.790 TL" },
-  { airline: "VF", date: "12 Ocak 2027", time: "21:55", price: "1.490 TL" },
+  {
+    airline: "PC",
+    date: "5 Ocak 2027",
+    day: "05.01.2027",
+    time: "06:15",
+    price: "1.890 TL",
+  },
+  {
+    airline: "TK",
+    date: "5 Ocak 2027",
+    day: "05.01.2027",
+    time: "07:05",
+    price: "2.450 TL",
+  },
+  {
+    airline: "XQ",
+    date: "5 Ocak 2027",
+    day: "05.01.2027",
+    time: "09:20",
+    price: "1.790 TL",
+  },
+  {
+    airline: "VF",
+    date: "12 Ocak 2027",
+    day: "12.01.2027",
+    time: "21:55",
+    price: "1.490 TL",
+  },
 ];
+
+// The airline's flight list on the day of the flight.
+const flightsLink = ({ airline, day }) =>
+  "?" + new URLSearchParams({ ucuslar: airline, tarih: day, sinif: "Ekonomi" });
 
 export default function DirectFlights() {
   return (
@@ -42,7 +71,7 @@ export default function DirectFlights() {
           başlıyor.
         </p>
         <p>
-          En yakın tarihli direkt uçuş 29 Aralık 2026 saat 06:15'te Pegasus ile
+          En yakın tarihli direkt uçuş 5 Ocak 2027 saat 06:15'te Pegasus ile
           1.890 TL, en ucuz direkt uçuş ise 12 Ocak 2027 saat 21:55'te AJet ile
           1.490 TL.
         </p>
@@ -56,10 +85,13 @@ export default function DirectFlights() {
                   {heading}
                 </th>
               ))}
+              <th scope="col">
+                <span className="tw-sr-only">Uçuş detayı</span>
+              </th>
             </tr>
           </thead>
           <tbody>
-            {flights.map(({ airline, date, time, price }) => (
+            {flights.map(({ airline, date, day, time, price }) => (
               <tr key={airline}>
                 <th scope="row" data-label={headers[0]}>
                   <span className="direct-carrier">
@@ -80,7 +112,17 @@ export default function DirectFlights() {
                   </span>
                 </td>
                 <td data-label={headers[2]}>Direkt</td>
-                <td data-label={headers[3]}>{price}</td>
+                <td data-label={headers[3]} className="direct-price">
+                  {price}
+                </td>
+                <td className="direct-action">
+                  <a
+                    href={flightsLink({ airline, day })}
+                    aria-label={`${airlines[airline].name}, ${date} ${time} uçuşunu gör`}
+                  >
+                    <Icon name="arrow" size={17} />
+                  </a>
+                </td>
               </tr>
             ))}
           </tbody>
