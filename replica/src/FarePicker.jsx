@@ -32,6 +32,9 @@ const icons = {
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-10-1v5m0-9v.3",
   arrow: "M3 12h18m-6-6 6 6-6 6",
   tag: "M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1ZM8 8h.1",
+  bag: "M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm4 3.5v6m6-6v6",
+  cup: "M5 10h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5ZM17 11h1.5a2.5 2.5 0 0 1 0 5H16.6M8 3v3.5M11 3v3.5M14 3v3.5M4.5 22h13",
+  plus: "M12 5v14M5 12h14",
 };
 export function Icon({ name, size = 20 }) {
   return (
