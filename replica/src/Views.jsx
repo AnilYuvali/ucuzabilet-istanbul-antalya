@@ -3,6 +3,7 @@ import FareComparison from "./FareComparison";
 import DirectFlights from "./DirectFlights";
 import ActiveAirlines from "./ActiveAirlines";
 import FlightServices from "./FlightServices";
+import CheapestFlights from "./CheapestFlights";
 import Tickets from "./Tickets";
 export function Header({ open, toggle, currency }) {
   return (
@@ -2517,6 +2518,7 @@ export function Body({ mobile, graph, promotions, faq, visit, send, reset }) {
           <DirectFlights />
           <ActiveAirlines />
           <FlightServices />
+          <CheapestFlights />
           <div className={"col-md-12 mt-1 mb-3 cheapestFromTo"}>
             {" "}
             <div

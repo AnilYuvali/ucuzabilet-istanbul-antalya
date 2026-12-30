@@ -1,0 +1,838 @@
+.cheapest-flights .fc-copy strong {
+  color: var(--ink) !important;
+  font-size: inherit;
+  font-weight: 650;
+  line-height: inherit;
+}
+.cheapest-flights .fc-info svg {
+  flex: none;
+}
+.cheapest-flights .fc-info span {
+  text-wrap: pretty;
+}
+/* Heading with the note on what the list shows */
+.cf-title {
+  position: relative;
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+.cheapest-flights .cf-title .fare-subheading {
+  display: inline;
+  margin: 0;
+  vertical-align: middle;
+}
+.cf-hint {
+  display: inline;
+}
+.cf-hint button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px 0 -4px 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--blue);
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 0.16s;
+}
+.cf-hint:is(:hover, [data-open="true"]) button {
+  background: #edf6ff;
+}
+.cf-hint button:focus-visible {
+  outline: 2px solid var(--blue) !important;
+  outline-offset: 1px;
+}
+.cf-tip {
+  position: absolute;
+  z-index: 21;
+  top: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  max-width: min(100%, 400px);
+  padding: 12px 16px 12px 14px;
+  border: 1px solid #dfe8ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 14px 36px #002c541c,
+    0 3px 8px #002c540a;
+  text-wrap: pretty;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.18s ease,
+    visibility 0s linear 0.18s;
+}
+/* Keeps the pointer inside on its way from the icon to the text. */
+.cf-tip::before {
+  content: "";
+  position: absolute;
+  inset: -10px 0 100%;
+}
+.cf-hint[data-open="true"] .cf-tip {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.2s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.cf-tip ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 0 16px;
+  list-style: disc;
+}
+.cf-tip li {
+  color: #364754;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 20px;
+}
+.cf-tip li::marker {
+  color: #2987df;
+}
+.cf-finder {
+  margin-top: var(--fc-spacing);
+  padding-top: var(--fc-spacing);
+  border-top: 1px solid #e6edf3;
+}
+
+/* Date search */
+.cf-tools {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) auto minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.cf-dates {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 54px;
+  border: 1px solid #cddbe6;
+  border-radius: 10px;
+  background: #fff;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.cf-dates:hover {
+  border-color: #57a8ea;
+}
+.cf-dates[data-open="true"] {
+  border-color: #3497e7;
+  box-shadow: 0 0 0 3px #008cff14;
+}
+.cf-finder .cf-date {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: 0 12px 0 16px;
+  border-radius: 9px;
+  text-align: left;
+}
+.cf-finder .cf-date:first-child {
+  padding-left: 44px;
+}
+.cf-finder .cf-date:focus-visible {
+  outline-offset: -2px;
+}
+.cf-date + .cf-date::before {
+  content: "";
+  position: absolute;
+  inset: 10px auto 10px 0;
+  border-left: 1px solid #e0e8ef;
+}
+.cf-date svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: #0079df;
+  transform: translateY(-50%);
+}
+.cf-date > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  transition: color 0.16s;
+}
+.cf-date b {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cf-date[data-empty="true"] b {
+  color: #6d8496;
+  font-weight: 500;
+}
+.cf-date[aria-expanded="true"] > span {
+  color: var(--blue);
+}
+/* The date being picked. */
+.cf-date::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: -1px;
+  left: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition:
+    opacity 0.16s,
+    transform 0.2s;
+}
+.cf-date:first-child::after {
+  left: 44px;
+}
+.cf-date[aria-expanded="true"]::after {
+  opacity: 1;
+  transform: none;
+}
+.cf-date:has(+ .cf-clear) {
+  padding-right: 38px;
+}
+.cf-finder .cf-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--muted);
+  transform: translateY(-50%);
+}
+.cf-finder .cf-clear:hover {
+  background: #f0f4f8;
+  color: var(--ink);
+}
+.cf-finder .cf-submit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 24px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 0.16s,
+    box-shadow 0.2s;
+}
+.cf-finder .cf-submit:hover {
+  background: #004f91;
+}
+/* Dates that are picked but not searched yet. */
+.cf-submit[data-pending="true"] {
+  box-shadow: 0 0 0 4px #008cff29;
+}
+
+/* Calendar with the lowest fare of each day */
+.cf-calendar {
+  --cell: 42px;
+  position: absolute;
+  z-index: 20;
+  top: 62px;
+  left: 0;
+  padding: 14px 16px 10px;
+  border: 1px solid #dfe8ef;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow:
+    0 14px 36px #002c541c,
+    0 3px 8px #002c540a;
+  scroll-margin: 16px;
+  animation: cf-open 0.2s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+@keyframes cf-open {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.985);
+  }
+}
+.cf-months {
+  position: relative;
+  display: flex;
+  gap: 28px;
+}
+.cf-months table {
+  width: calc(7 * var(--cell));
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.cf-months caption {
+  caption-side: top;
+  padding: 0 0 6px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 36px;
+  text-align: center;
+}
+.cf-months th {
+  height: 26px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+.cf-months td {
+  padding: 1px 0;
+}
+.cf-finder .cf-turn {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--blue);
+}
+.cf-turn:first-child {
+  left: 0;
+}
+.cf-turn:first-child svg {
+  transform: rotate(180deg);
+}
+.cf-turn:nth-child(2) {
+  right: 0;
+}
+.cf-turn:enabled:hover {
+  background: var(--sky);
+}
+.cf-finder .cf-turn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cf-finder .cf-day {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.cf-day span {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.cf-day small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 13px;
+}
+.cf-day[data-best="true"] small {
+  color: #087849;
+  font-weight: 700;
+}
+.cf-day:enabled:hover {
+  background: #eef3f8;
+}
+.cf-finder .cf-day:disabled {
+  cursor: default;
+}
+.cf-day:disabled span {
+  color: #a9b8c5;
+  font-weight: 500;
+}
+/* The days between the two dates form one band. */
+.cf-months td[data-band] {
+  background: #e9f5ff;
+}
+.cf-months td[data-band="start"] {
+  background: linear-gradient(to right, transparent 50%, #e9f5ff 50%);
+}
+.cf-months td[data-band="end"] {
+  background: linear-gradient(to left, transparent 50%, #e9f5ff 50%);
+}
+.cf-months td[data-band="middle"]:first-child {
+  border-radius: 10px 0 0 10px;
+}
+.cf-months td[data-band="middle"]:last-child {
+  border-radius: 0 10px 10px 0;
+}
+.cf-months td[data-band="middle"] .cf-day:enabled:hover {
+  background: #d6ebfd;
+}
+.cf-finder .cf-day[data-edge] {
+  background: var(--blue);
+}
+.cf-day[data-edge] :is(span, small) {
+  color: #fff;
+}
+.cf-key {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e6edf3;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.cf-key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cf-key i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #087849;
+}
+.cf-finder .cf-key button {
+  margin: 0 -8px 0 auto;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--blue);
+  font-weight: 600;
+}
+.cf-key button:enabled:hover {
+  background: var(--sky);
+}
+.cf-finder .cf-key button:disabled {
+  color: #a9b8c5;
+  cursor: default;
+}
+.cf-calendar[data-months="1"] {
+  width: min(100%, 360px);
+  padding: 12px 10px 8px;
+}
+.cf-calendar[data-months="1"] table {
+  width: 100%;
+}
+.cf-calendar[data-months="1"] .cf-key {
+  flex-wrap: wrap;
+  gap: 0 14px;
+  padding-inline: 4px;
+}
+.cf-calendar[data-months="1"] .cf-key span:first-child {
+  flex-basis: 100%;
+}
+
+/* Tickets, cheapest first */
+.cf-board {
+  --inset: clamp(12px, 2.4cqi, 24px);
+  --radius: 24px;
+  padding: 16px var(--inset);
+  border-radius: 40px;
+  background: #f4f8fb;
+  color: #00121c;
+}
+.cf-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+}
+.cf-table thead th {
+  padding: 0 var(--inset) 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.cf-table tbody tr {
+  cursor: pointer;
+}
+.cf-table tbody :is(th, td) {
+  height: 76px;
+  padding: 12px var(--inset);
+  background: #fff;
+  color: var(--muted);
+  font-weight: 400;
+  vertical-align: middle;
+}
+.cf-table tbody th {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.cf-table tbody td:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.cf-table :is(th, td):nth-child(3) {
+  text-align: right;
+}
+.cf-carrier,
+.cf-route,
+.cf-foot,
+.cf-finder .cf-more {
+  display: flex;
+  align-items: center;
+}
+.cf-carrier {
+  gap: 12px;
+}
+.cf-carrier img {
+  flex: none;
+  object-fit: contain;
+}
+.cf-carrier b {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.cf-route {
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+.cf-when {
+  display: grid;
+  gap: 2px;
+}
+.cf-when b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.cf-when > span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.cf-short {
+  display: none;
+}
+/* A round trip: both flights, their columns aligned. */
+.cf-legs {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 4px 10px;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cf-leg {
+  display: contents;
+}
+.cf-leg small {
+  font-size: 12px;
+}
+.cf-leg b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.cf-leg > span {
+  font-size: 13px;
+}
+.cf-leg sup {
+  margin-left: 2px;
+  font-size: 10px;
+}
+.cf-when sup {
+  margin-left: 2px;
+  font-size: 10px;
+}
+.cf-when i {
+  margin-left: 9px;
+  padding-left: 9px;
+  border-left: 1px solid #d7e2ec;
+  font-style: normal;
+}
+.cf-price {
+  display: inline-grid;
+  justify-items: end;
+  gap: 3px;
+  white-space: nowrap;
+}
+.cf-price b {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+  line-height: 22px;
+}
+/* On wide screens the column heading says the fare covers both flights. */
+.cf-price small {
+  display: none;
+  font-size: 12px;
+  line-height: 16px;
+}
+.cf-tag {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #ffe691;
+  color: #563d00;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 15px;
+}
+.cf-table tbody .cf-action {
+  width: 1px;
+  padding-left: 0;
+}
+.cf-action a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #edf6ff;
+  color: var(--blue);
+  transition:
+    color 0.16s,
+    background-color 0.16s;
+}
+.cf-table tr:hover .cf-action a,
+.cf-action a:focus-visible {
+  background: var(--blue);
+  color: #fff;
+}
+.cf-board[data-live="true"] tbody tr {
+  animation: cf-row 0.32s cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+  animation-delay: calc(var(--order) * 45ms);
+}
+@keyframes cf-row {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.cf-foot {
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 8px var(--inset) 4px;
+}
+.cf-finder .cf-more {
+  flex: none;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #d7e2ec;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  transition:
+    color 0.16s,
+    background-color 0.16s,
+    box-shadow 0.16s;
+}
+.cf-finder .cf-more:hover {
+  background: var(--blue);
+  box-shadow: none;
+  color: #fff;
+}
+.cf-finder a:focus-visible {
+  outline: 2px solid var(--blue) !important;
+  outline-offset: 2px;
+}
+
+@container (max-width: 820px) {
+  .cf-long {
+    @apply tw-sr-only;
+  }
+  .cf-short {
+    display: inline;
+  }
+  .cf-year {
+    display: none;
+  }
+}
+/* Two flights a row leave the route less room on mid-width tables. */
+@container (min-width: 621px) and (max-width: 820px) {
+  .cf-board[data-round="true"] {
+    --inset: 12px;
+  }
+  .cf-board[data-round="true"] .cf-route {
+    flex-wrap: wrap;
+  }
+}
+@container (max-width: 700px) {
+  .cf-board {
+    --radius: 18px;
+    padding-block: 8px;
+    border-radius: 28px;
+  }
+  .cf-table {
+    font-size: 13px;
+  }
+  .cf-carrier {
+    gap: 8px;
+  }
+  .cf-foot {
+    padding-bottom: 8px;
+  }
+}
+@container (max-width: 620px) {
+  .cf-tools {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cf-tools .fc-field {
+    grid-column: 1 / -1;
+  }
+  .cf-finder .cf-submit {
+    padding: 0 18px;
+  }
+  .cf-finder :is(.cf-date, .cf-date:first-child) {
+    padding: 0 6px 0 12px;
+  }
+  .cf-date:is(*, :first-child)::after {
+    right: 8px;
+    left: 12px;
+  }
+  .cf-date:has(+ .cf-clear) {
+    padding-right: 28px;
+  }
+  .cf-finder .cf-clear {
+    right: 3px;
+  }
+  .cf-date b {
+    font-size: 13px;
+  }
+  .cf-date svg,
+  .cf-submit svg {
+    display: none;
+  }
+  .cf-board {
+    padding: 8px;
+    border-radius: 24px;
+  }
+  .cf-table thead {
+    @apply tw-sr-only;
+  }
+  .cf-table,
+  .cf-table tbody {
+    display: block;
+  }
+  .cf-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px 10px;
+    padding: 14px;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .cf-table tr + tr {
+    margin-top: 8px;
+  }
+  .cf-table tbody :is(th, td) {
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .cf-table tbody th {
+    grid-column: 1 / -1;
+  }
+  .cf-table tbody .cf-action {
+    width: auto;
+  }
+  .cf-price b {
+    font-size: 16px;
+  }
+  /* Both flights take the full row; the total sits under them. */
+  .cf-board[data-round="true"] td:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .cf-board[data-round="true"] td:nth-child(3) {
+    grid-column: 1 / 3;
+    text-align: left;
+  }
+  .cf-board[data-round="true"] .cf-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+  }
+  .cf-price small {
+    display: inline;
+  }
+  .cf-foot {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 6px 4px;
+  }
+  .cf-finder .cf-more {
+    justify-content: center;
+    padding-block: 12px;
+  }
+}
+@container (max-width: 344px) {
+  .cf-term,
+  .cf-weekday {
+    display: none;
+  }
+  .cf-route {
+    gap: 3px;
+    font-size: 11px;
+  }
+  .cf-when i {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .cf-table tr {
+    padding: 12px 10px;
+    column-gap: 8px;
+  }
+  .cf-price b {
+    font-size: 15px;
+  }
+  .cf-action a {
+    width: 36px;
+    height: 36px;
+  }
+}
+@container (max-width: 600px) {
+  .cf-title {
+    margin-bottom: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-hint button,
+  .cf-tip,
+  .cf-hint[data-open="true"] .cf-tip {
+    transition: none;
+  }
+  .cf-calendar,
+  .cf-board[data-live="true"] tbody tr {
+    animation: none;
+  }
+  .cf-dates,
+  .cf-date > span,
+  .cf-date::after,
+  .cf-finder .cf-submit,
+  .cf-finder .cf-more,
+  .cf-action a {
+    transition: none;
+  }
+}
