@@ -35,6 +35,9 @@ const icons = {
   bag: "M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm4 3.5v6m6-6v6",
   cup: "M5 10h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5ZM17 11h1.5a2.5 2.5 0 0 1 0 5H16.6M8 3v3.5M11 3v3.5M14 3v3.5M4.5 22h13",
   plus: "M12 5v14M5 12h14",
+  search: "m21 21-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z",
+  close: "M6 6l12 12M18 6 6 18",
+  swap: "M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4",
 };
 export function Icon({ name, size = 20 }) {
   return (
