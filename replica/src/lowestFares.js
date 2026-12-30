@@ -5,13 +5,16 @@ const next = (date) =>
   day(date.getFullYear(), date.getMonth() + 1, date.getDate() + 1);
 
 // Departures the page quotes a fare for, each sold at its airline's lowest
-// fare. A time outside the weekly schedule is an extra departure on that date.
+// fare or at the fare given: the lowest of February and March. A time outside
+// the weekly schedule is an extra departure on that date.
 const quoted = [
   ["VF", day(2027, 1, 12), "07:30"],
   ["VF", day(2027, 1, 12), "21:55"],
   ["XQ", day(2027, 1, 13), "09:15"],
   ["PC", day(2027, 1, 14), "10:45"],
   ["TK", day(2027, 1, 15), "06:50"],
+  ["VF", day(2027, 2, 9), "21:55", 1550],
+  ["VF", day(2027, 3, 16), "21:55", 1650],
 ];
 
 // Every other fare sits above the weekly schedule by the demand of its
@@ -59,20 +62,25 @@ function wayBack(time, duration) {
 export function flightsOn(date) {
   return carriers.flatMap((carrier) => {
     const lowest = Math.min(...carrier.fares);
-    const sale = quoted
-      .filter(([code, on]) => code === carrier.code && +on === +date)
-      .map(([, , time]) => time);
-    const extra = sale.filter((time) => !carrier.times.includes(time));
+    const sale = new Map(
+      quoted
+        .filter(([code, on]) => code === carrier.code && +on === +date)
+        .map(([, , time, fare = lowest]) => [time, fare]),
+    );
+    const extra = [...sale].filter(([time]) => !carrier.times.includes(time));
     return [
       ...departures(carrier, "Ekonomi", date.getDay()).map((flight, index) => ({
         ...flight,
-        price: sale.includes(flight.time)
-          ? lowest
-          : regular(flight, date, carrier.code, index),
+        price:
+          sale.get(flight.time) ?? regular(flight, date, carrier.code, index),
       })),
       // Tuesday carries the base fares of the schedule.
       ...departures(
-        { ...carrier, times: extra, fares: extra.map(() => lowest) },
+        {
+          ...carrier,
+          times: extra.map(([time]) => time),
+          fares: extra.map(([, fare]) => fare),
+        },
         "Ekonomi",
         2,
       ),
