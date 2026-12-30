@@ -12,6 +12,7 @@ import { Icon } from "./FarePicker";
 import FareSection from "./FareSection";
 import { departures } from "./airlineSchedule";
 import { bagSizes, bagStep, compareServices } from "./farePackages";
+import { serviceQuestions } from "./serviceQuestions";
 import "./flightServices.css";
 
 const extras = { seat: ["Koltuk seçimi", "cabin"], meal: ["İkram", "cup"] };
@@ -411,6 +412,45 @@ function Option({
   );
 }
 
+// Follow-up questions, each closed until it is asked for.
+function Questions() {
+  const id = useId();
+  const [open, setOpen] = useState(() => new Set());
+
+  function toggle(index) {
+    setOpen((open) => {
+      const next = new Set(open);
+      if (!next.delete(index)) next.add(index);
+      return next;
+    });
+  }
+
+  return (
+    <div className="sv-faq">
+      {serviceQuestions.map(([question, answer], index) => (
+        <div className="sv-qa" key={question} data-open={open.has(index)}>
+          <h3>
+            <button
+              type="button"
+              aria-expanded={open.has(index)}
+              aria-controls={id + index}
+              onClick={() => toggle(index)}
+            >
+              <Icon name="down" size={16} />
+              <span>{question}</span>
+            </button>
+          </h3>
+          <div className="sv-answer" id={id + index}>
+            <div>
+              <p>{answer}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function FlightServices() {
   const unit = useContext(Currency);
   const [need, setNeed] = useState({
@@ -567,6 +607,7 @@ export default function FlightServices() {
           değil, ödeyeceğiniz gerçek tutara göre karşılaştırın.
         </span>
       </div>
+      <Questions />
     </FareSection>
   );
 }

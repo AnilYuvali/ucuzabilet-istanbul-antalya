@@ -6,6 +6,7 @@ import {
   options,
   quote,
 } from "../src/farePackages.js";
+import { serviceQuestions } from "../src/serviceQuestions.js";
 
 const none = { kg: 15, seat: false, meal: false };
 const direct = options.filter((option) => option.stops === 0);
@@ -102,4 +103,28 @@ test("every quote adds up and the recommended package is the cheapest", () => {
       }
   const [entry] = direct[0].packages;
   assert.equal(quote(direct[0], entry, none).total, direct[0].fare);
+});
+
+test("answers quote the fares and add-on prices of the catalog", () => {
+  const answers = serviceQuestions.map(([, answer]) => answer).join(" ");
+  const price = (value) => value.toLocaleString("tr-TR") + " TL";
+  for (const {
+    name,
+    fare,
+    extras,
+    packages: [entry],
+  } of direct) {
+    const quoted = [
+      ...answers.matchAll(
+        new RegExp(`${name} ${entry.name}(?: paketinde)? \\(([^)]+)\\)`, "g"),
+      ),
+    ];
+    assert.ok(quoted.length, name);
+    for (const [, amount] of quoted) assert.equal(amount, price(fare), name);
+    if (extras.meal)
+      assert.match(answers, new RegExp(`${name}'t[ae] ${price(extras.meal)}`));
+  }
+  const bag = direct.map((option) => option.extras.bag);
+  assert.ok(answers.includes(`${Math.min(...bag)}-${price(Math.max(...bag))}`));
+  assert.ok(answers.includes(`${bagSizes[0]} kg bagaj bilet fiyatına dahil`));
 });
