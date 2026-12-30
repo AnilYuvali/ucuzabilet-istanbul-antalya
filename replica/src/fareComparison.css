@@ -627,9 +627,7 @@
   color: var(--muted);
   align-items: flex-start;
   gap: 8px;
-  margin-top: var(--fc-spacing);
-  padding-top: 14px;
-  border-top: 1px solid #e6edf3;
+  margin-top: 14px;
 }
 .fc-info svg {
   margin-top: 2px;
@@ -791,7 +789,7 @@
     padding: 16px 14px;
   }
   .fc-info {
-    padding-top: 12px;
+    margin-top: 12px;
     font-size: 12px;
     line-height: 18px;
   }
