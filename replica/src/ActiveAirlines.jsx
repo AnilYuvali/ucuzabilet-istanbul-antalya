@@ -4,6 +4,8 @@ import { Currency, convert } from "./Money";
 import { FarePicker, Icon } from "./FarePicker";
 import FareSection from "./FareSection";
 import { carriers, compareCarriers, departures } from "./airlineSchedule";
+import { datedDepartures, fastestFlights, flightDate } from "./fastestSchedule";
+import { FlightDetail } from "./FastestFlights";
 import "./activeAirlines.css";
 
 const calendar = Array.from({ length: 26 * 7 }, (_, i) => offset(today, i + 1));
@@ -194,7 +196,42 @@ export const selectedCarrier = carriers.find(
   (c) => c.code === params.get("ucuslar"),
 );
 
+function searchLink(carrier, date, cabin) {
+  const query = new URLSearchParams({
+    from: carrier.airport,
+    to: "AYT",
+    ddate: stamp(date),
+    cabintype: cabin === "Business" ? 3 : 2,
+    adult: 1,
+    directflightsonly: "on",
+    flightType: 1,
+  });
+  return "https://www.ucuzabilet.com/ic-hat-arama-sonuc?" + query;
+}
+
 export function AirlineFlights({ carrier }) {
+  const selected = fastestFlights.find(
+    (flight) =>
+      flight.carrier === carrier &&
+      params.get("tarih") === stamp(flightDate) &&
+      params.get("saat") === flight.time,
+  );
+  if (selected) {
+    const cabin =
+      carrier.cabins.find((c) => c === params.get("sinif")) ||
+      carrier.cabins[0];
+    return (
+      <FlightDetail
+        flight={selected}
+        cabin={cabin}
+        search={searchLink(carrier, flightDate, cabin)}
+      />
+    );
+  }
+  return <AirlineSchedule carrier={carrier} />;
+}
+
+function AirlineSchedule({ carrier }) {
   const unit = useContext(Currency);
   const [date, setDate] = useState(
     () => calendar.find((d) => stamp(d) === params.get("tarih")) || dates[0],
@@ -215,17 +252,8 @@ export function AirlineFlights({ carrier }) {
     url.searchParams.set("sinif", cabin);
     window.history.replaceState(window.history.state, "", url);
   }, [date, cabin, carrier]);
-  const flights = departures(carrier, cabin, date.getDay());
+  const flights = datedDepartures(carrier, cabin, date);
   if (sort === "price") flights.sort((a, b) => a.price - b.price);
-  const query = new URLSearchParams({
-    from: carrier.airport,
-    to: "AYT",
-    ddate: stamp(date),
-    cabintype: cabin === "Business" ? 3 : 2,
-    adult: 1,
-    directflightsonly: "on",
-    flightType: 1,
-  });
   return (
     <div className="container aa-details">
       <a className="aa-back" href="./#aktif-havayollari">
@@ -299,9 +327,7 @@ export function AirlineFlights({ carrier }) {
               <b>
                 {format(
                   Math.min(
-                    ...departures(carrier, cabin, d.getDay()).map(
-                      (f) => f.price,
-                    ),
+                    ...datedDepartures(carrier, cabin, d).map((f) => f.price),
                   ),
                   unit,
                 )}
@@ -328,7 +354,7 @@ export function AirlineFlights({ carrier }) {
               </span>
               <span className="aa-duration">
                 <Icon name="airline" size={16} />
-                {flightDuration(carrier.duration)}
+                {flightDuration(f.duration ?? carrier.duration)}
               </span>
               <span>
                 <b>
@@ -341,10 +367,7 @@ export function AirlineFlights({ carrier }) {
             </li>
           ))}
         </ul>
-        <a
-          className="aa-search"
-          href={"https://www.ucuzabilet.com/ic-hat-arama-sonuc?" + query}
-        >
+        <a className="aa-search" href={searchLink(carrier, date, cabin)}>
           Bu tarihteki tüm direkt uçuşları ara <Icon name="arrow" size={18} />
         </a>
       </FareSection>
