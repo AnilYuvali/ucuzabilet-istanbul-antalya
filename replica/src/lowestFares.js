@@ -5,6 +5,9 @@ const day = (year, month, date) => new Date(year, month - 1, date);
 const next = (date) =>
   day(date.getFullYear(), date.getMonth() + 1, date.getDate() + 1);
 
+const byFare = (a, b) =>
+  a.price - b.price || a.date - b.date || a.time.localeCompare(b.time);
+
 // Departures the page quotes a fare for, each sold at its airline's lowest
 // fare or at the fare given: the lowest of February and March. A time outside
 // the weekly schedule is an extra departure on that date.
@@ -16,7 +19,18 @@ const quoted = [
   ["TK", day(2027, 1, 15), "06:50"],
   ["VF", day(2027, 2, 9), "21:55", 1550],
   ["VF", day(2027, 3, 16), "21:55", 1650],
-];
+]
+  .map(([code, date, time, fare]) => {
+    const carrier = carriers.find((c) => c.code === code);
+    return { carrier, date, time, price: fare ?? Math.min(...carrier.fares) };
+  })
+  .sort(byFare);
+
+// Keep the earliest departure when the same lowest fare is offered twice.
+export const lowestQuotes = quoted.filter(
+  (flight, index) =>
+    quoted.findIndex((other) => other.carrier === flight.carrier) === index,
+);
 
 // Every other fare sits above the weekly schedule by the demand of its
 // period: [first day, premium].
@@ -62,11 +76,12 @@ function wayBack(time, duration) {
 
 export function flightsOn(date) {
   return carriers.flatMap((carrier) => {
-    const lowest = Math.min(...carrier.fares);
     const sale = new Map(
       quoted
-        .filter(([code, on]) => code === carrier.code && +on === +date)
-        .map(([, , time, fare = lowest]) => [time, fare]),
+        .filter(
+          (flight) => flight.carrier === carrier && +flight.date === +date,
+        )
+        .map(({ time, price }) => [time, price]),
     );
     const extra = [...sale].filter(([time]) => !carrier.times.includes(time));
     return [
@@ -137,10 +152,7 @@ export function cheapestFlights({ from, to = from, airline }) {
   for (let date = from; date <= to; date = next(date))
     for (const flight of flightsOn(date))
       if (!airline || flight.carrier.code === airline) flights.push(flight);
-  return flights.sort(
-    (a, b) =>
-      a.price - b.price || a.date - b.date || a.time.localeCompare(b.time),
-  );
+  return flights.sort(byFare);
 }
 
 // Each airline's cheapest flight first, then the others in their order.
