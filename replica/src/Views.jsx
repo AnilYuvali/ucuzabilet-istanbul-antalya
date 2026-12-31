@@ -5,6 +5,7 @@ import ActiveAirlines from "./ActiveAirlines";
 import FlightServices from "./FlightServices";
 import CheapestFlights from "./CheapestFlights";
 import FastestFlights from "./FastestFlights";
+import AirportComparison from "./AirportComparison";
 import Tickets from "./Tickets";
 export function Header({ open, toggle, currency }) {
   return (
@@ -2521,6 +2522,7 @@ export function Body({ mobile, graph, promotions, faq, visit, send, reset }) {
           <FlightServices />
           <CheapestFlights />
           <FastestFlights />
+          <AirportComparison />
           <div className={"col-md-12 mt-1 mb-3 cheapestFromTo"}>
             {" "}
             <div
