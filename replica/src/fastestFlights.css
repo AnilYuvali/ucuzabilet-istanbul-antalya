@@ -1,0 +1,509 @@
+.ff-brand,
+.ff-route > span,
+.ff-extra,
+.ff-action a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ff-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  padding: 10px var(--gutter) 14px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--edge);
+  color: #364754;
+  font-size: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.ff-summary strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.ff-summary time {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ff-board {
+  margin-top: var(--fc-spacing);
+  --gutter: clamp(12px, 1.65cqi, 22px);
+  padding: 8px 14px 6px;
+  border-radius: 20px;
+  background: #f4f8fb;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ff-board table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.ff-board :is(th, td) {
+  vertical-align: middle;
+  padding: 0 var(--gutter);
+  text-align: left;
+  font-weight: 400;
+}
+.ff-board thead th {
+  padding-bottom: 4px;
+  font-weight: 600;
+}
+.ff-board thead th:nth-child(2) div,
+.ff-speed > div,
+.ff-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ff-board thead th:nth-child(4),
+.ff-board .ff-fare {
+  text-align: right;
+}
+.ff-board tbody tr {
+  position: relative;
+  background: white;
+  border-radius: 14px;
+}
+.ff-board tbody :is(th, td) {
+  height: 86px;
+  background: white;
+}
+.ff-board tbody th {
+  border-radius: 14px 0 0 14px;
+}
+.ff-board .ff-action {
+  padding-left: 0;
+  border-radius: 0 14px 14px 0;
+}
+.ff-brand {
+  gap: 12px;
+  font-size: 12px;
+}
+.ff-brand img {
+  object-fit: contain;
+}
+.ff-brand b,
+.ff-times time,
+.ff-fare b,
+.ff-speed b {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+}
+.ff-brand b {
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+.ff-cabin {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 3px 0 -4px;
+}
+.ff-cabin .fc-face > :is(span, svg:first-child) {
+  display: none;
+}
+.ff-cabin .fc-face .fc-trigger {
+  width: auto;
+  height: 28px;
+  padding: 3px 25px 3px 8px;
+  border-color: transparent;
+  border-radius: 8px;
+  background: #edf6ff;
+  color: var(--blue);
+  font-size: 12px;
+}
+.ff-cabin .fc-face .fc-trigger:hover,
+.ff-cabin [data-open="true"] .fc-trigger {
+  border-color: #83bbee;
+  background: #e3f2ff;
+}
+.ff-cabin .fc-face svg:last-child {
+  right: 6px;
+  width: 14px;
+  color: var(--blue);
+}
+.ff-cabin .fc-menu {
+  width: 222px;
+  max-width: calc(100vw - 94px);
+  padding: 6px;
+  border-radius: 16px;
+}
+.ff-cabin .fc-menu [role="option"] {
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 11px;
+}
+.ff-cabin .fc-option-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #f1f5f9;
+}
+.ff-cabin [aria-selected="true"] .fc-option-icon {
+  background: white;
+}
+.ff-cabin-option {
+  display: grid;
+  font-weight: 650;
+}
+.ff-cabin-option span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+/* Keep both clocks aligned while the route line takes the extra space. */
+.ff-times {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ff-times abbr[title] {
+  text-decoration: none;
+  cursor: inherit;
+}
+.ff-times time {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.ff-route > span {
+  justify-content: center;
+  gap: 5px;
+  height: 25px;
+  color: #287ec0;
+}
+.ff-route svg {
+  transform: rotate(45deg);
+}
+.ff-route > span::before,
+.ff-route > span::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #a7c5dc;
+}
+@container (width > 815px) {
+  .ff-journey {
+    width: 26%;
+  }
+  .ff-speed {
+    width: 24%;
+  }
+  .ff-action {
+    width: 1%;
+  }
+}
+.ff-board .ff-speed {
+  --extra: #ffc400;
+  font-size: 12px;
+  font-weight: 500;
+}
+.ff-speed > div {
+  justify-content: flex-start;
+  min-height: 22px;
+  white-space: nowrap;
+}
+.ff-direct {
+  margin-left: auto;
+}
+.ff-winner {
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: white;
+  background: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}
+.ff-extra {
+  gap: 5px;
+}
+.ff-extra::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--extra);
+}
+.ff-track {
+  display: block;
+  height: 6px;
+  margin: 13px 9px 5px 0;
+  background: #e7f1fa;
+  border-radius: 4px;
+}
+.ff-elapsed {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  height: 100%;
+  border-radius: inherit;
+  background: #2987df;
+}
+.ff-delay {
+  background: var(--extra);
+  border-left: 2px solid white;
+}
+.ff-elapsed svg {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  color: var(--blue);
+}
+.ff-board .ff-fare {
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 12px;
+}
+.ff-fare b {
+  font-size: 18px;
+}
+.ff-fare[data-low="true"],
+.ff-fare[data-low="true"] b {
+  color: #087849;
+}
+.ff-action a {
+  justify-content: center;
+  font-weight: 600;
+  color: var(--blue);
+  background: #edf6ff;
+  border-radius: 10px;
+  padding: 11px 14px;
+  text-decoration: none;
+}
+/* The link covers the row except for the cabin selector. */
+.ff-action a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+.ff-action a:hover::after {
+  box-shadow: inset 0 0 0 1px #90c4ee;
+}
+.ff-action a:is(:hover, :focus-visible) {
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+}
+.ff-action a:focus-visible::after {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.ff-detail.container {
+  max-width: 800px;
+}
+.ff-itinerary {
+  margin: 24px 0;
+  background: #f4f8fb;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+}
+.ff-itinerary .ff-times {
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+.ff-itinerary time,
+.ff-ticket > b {
+  font-size: 22px;
+}
+.ff-itinerary .ff-route > span {
+  height: 33px;
+}
+.ff-ticket > b {
+  color: var(--blue);
+  white-space: nowrap;
+}
+.ff-ticket p {
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ff-action a,
+  .ff-action a::after {
+    transition:
+      color 0.16s,
+      background-color 0.16s,
+      box-shadow 0.16s;
+  }
+}
+@container (max-width: 1000px) {
+  .ff-board {
+    padding-inline: 10px;
+    --gutter: 12px;
+  }
+  .ff-action a {
+    padding: 0;
+    width: 42px;
+    height: 42px;
+  }
+  .ff-action a span {
+    display: none;
+  }
+  .ff-times,
+  .ff-brand {
+    gap: 8px;
+  }
+}
+@container (max-width: 815px) {
+  .ff-summary {
+    padding-top: 6px;
+    margin-bottom: 10px;
+  }
+  .ff-board thead {
+    @apply tw-sr-only;
+  }
+  .ff-board table,
+  .ff-board tbody {
+    display: block;
+  }
+  .ff-board {
+    padding: 10px;
+  }
+  .ff-board tbody tr {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(190px, 1fr) 1fr auto;
+    grid-template-areas:
+      "brand journey journey"
+      "speed fare action";
+    gap: 14px 16px;
+    padding: 16px;
+  }
+  .ff-board tr + tr {
+    margin-top: 8px;
+  }
+  .ff-board tbody tr :is(th, td) {
+    height: auto;
+    padding: 0;
+  }
+  .ff-board tbody th {
+    grid-area: brand;
+  }
+  .ff-journey {
+    grid-area: journey;
+  }
+  .ff-speed {
+    grid-area: speed;
+  }
+  .ff-fare {
+    grid-area: fare;
+  }
+  .ff-action {
+    grid-area: action;
+    justify-self: end;
+  }
+  .ff-action a {
+    padding-inline: 12px;
+    width: auto;
+  }
+  .ff-action a span {
+    display: inline;
+  }
+}
+@container (max-width: 505px) {
+  .ff-summary {
+    padding: 6px 8px 12px;
+    margin-bottom: 8px;
+  }
+  .ff-summary time {
+    font-size: 12px;
+  }
+  .ff-board {
+    padding: 8px;
+    border-radius: 18px;
+  }
+  .ff-board tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand fare"
+      "journey journey"
+      "speed action";
+    gap: 13px 14px;
+    padding: 14px;
+  }
+  .ff-board .ff-journey {
+    border-top: 1px solid #edf1f5;
+    padding-top: 10px;
+  }
+  .ff-brand b {
+    font-size: 14px;
+    white-space: normal;
+  }
+  .ff-times {
+    gap: 16px;
+  }
+  .ff-fare b {
+    font-size: 16px;
+  }
+  .ff-speed b {
+    font-size: 14px;
+  }
+  .ff-action a {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  .ff-itinerary {
+    padding: 14px 6px;
+  }
+  .ff-itinerary .ff-times {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .ff-ticket {
+    flex-wrap: wrap;
+  }
+}
+@container (max-width: 365px) {
+  .ff-action a {
+    width: 42px;
+    padding: 0;
+  }
+  .ff-action a span {
+    display: none;
+  }
+  .ff-board tbody tr {
+    padding: 12px 10px;
+    column-gap: 8px;
+  }
+  .ff-board .ff-speed {
+    font-size: 11px;
+  }
+  .ff-speed > div {
+    gap: 5px;
+  }
+  .ff-winner {
+    padding-inline: 5px;
+  }
+  .ff-extra {
+    gap: 3px;
+  }
+}
+@container (max-width: 335px) {
+  .ff-speed b {
+    font-size: 12px;
+  }
+  .ff-winner {
+    font-size: 10px;
+    padding-inline: 4px;
+  }
+}

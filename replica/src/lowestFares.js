@@ -1,3 +1,4 @@
+import { datedDepartures } from "./fastestSchedule.js";
 import { carriers, departures } from "./airlineSchedule.js";
 
 const day = (year, month, date) => new Date(year, month - 1, date);
@@ -69,11 +70,16 @@ export function flightsOn(date) {
     );
     const extra = [...sale].filter(([time]) => !carrier.times.includes(time));
     return [
-      ...departures(carrier, "Ekonomi", date.getDay()).map((flight, index) => ({
-        ...flight,
-        price:
-          sale.get(flight.time) ?? regular(flight, date, carrier.code, index),
-      })),
+      ...datedDepartures(carrier, "Ekonomi", date).map((flight, index) =>
+        flight.quoted
+          ? flight
+          : {
+              ...flight,
+              price:
+                sale.get(flight.time) ??
+                regular(flight, date, carrier.code, index),
+            },
+      ),
       // Tuesday carries the base fares of the schedule.
       ...departures(
         {

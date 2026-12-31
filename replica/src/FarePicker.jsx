@@ -69,9 +69,12 @@ export function FarePicker({
   value,
   onChange,
   options = fields[field][1],
+  title = fields[field][0],
+  allowAll = true,
+  renderOption,
 }) {
-  const [title] = fields[field];
-  const choices = [["", allLabels[field]], ...Object.entries(options)];
+  const choices = Object.entries(options);
+  if (allowAll) choices.unshift(["", allLabels[field]]);
   const id = useId();
   const container = useRef(null);
   const menu = useRef(null);
@@ -234,7 +237,7 @@ export function FarePicker({
                 />
               )}
             </span>
-            {name}
+            {renderOption ? renderOption(key, name) : name}
             {key === value && (
               <span className="fc-check">
                 <Icon name="check" size={16} />
